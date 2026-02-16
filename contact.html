@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Review Form</title>
+
+<!-- FONT AWESOME -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+/* RESET */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#f5f5f5;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 60px;
+background:linear-gradient(45deg,#0d6efd,#0046ad);
+color:white;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+/* LEFT */
+.nav-left{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.kll{
+width:50px;
+height:50px;
+border-radius:50%;
+object-fit:cover;
+}
+
+.logo{
+font-size:20px;
+font-weight:600;
+}
+
+/* CENTER MENU */
+.nav-links{
+display:flex;
+gap:25px;
+}
+
+.nav-links a{
+color:white;
+text-decoration:none;
+font-size:16px;
+transition:0.3s;
+}
+
+.nav-links a:hover{
+color:#ffd700;
+}
+
+/* RIGHT ICONS */
+.nav-right{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.nav-right a{
+color:white;
+font-size:18px;
+transition:0.3s;
+}
+
+.nav-right a:hover{
+color:#ffd700;
+}
+
+/* HAMBURGER */
+.hamburger{
+display:none;
+font-size:24px;
+cursor:pointer;
+}
+
+/* MOBILE NAVBAR */
+@media(max-width:900px){
+
+.navbar{
+padding:15px 20px;
+}
+
+.hamburger{
+display:block;
+}
+
+.nav-links{
+position:absolute;
+top:70px;
+right:0;
+background:#0046ad;
+flex-direction:column;
+width:220px;
+padding:20px;
+display:none;
+}
+
+.nav-links.active{
+display:flex;
+}
+
+.nav-right{
+display:none;
+}
+}
+
+/* ================= PAGE ================= */
+
+.page{
+display:flex;
+justify-content:center;
+align-items:center;
+padding:50px 20px;
+}
+
+.container{
+width:900px;
+max-width:95%;
+background:white;
+display:grid;
+grid-template-columns:1fr 1fr;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 15px 35px rgba(0,0,0,0.25);
+}
+
+/* LEFT IMAGE */
+.item1{
+min-height:450px;
+}
+
+.item1 img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+/* RIGHT FORM */
+.item2{
+padding:40px 30px;
+}
+
+.rr{
+text-align:center;
+margin-bottom:25px;
+font-size:28px;
+color:#8F2121;
+}
+
+/* FORM */
+.login-form label{
+font-weight:bold;
+margin:10px 0 5px;
+display:block;
+}
+
+.login-form input{
+width:100%;
+padding:12px;
+border-radius:10px;
+border:1px solid #ccc;
+margin-bottom:15px;
+font-size:16px;
+}
+
+.login-form input:focus{
+border-color:#8F2121;
+box-shadow:0 0 8px rgba(143,33,33,0.4);
+outline:none;
+}
+
+.login-form button{
+width:100%;
+padding:13px;
+background:linear-gradient(90deg,#8F2121,#b93d3d);
+color:white;
+font-size:18px;
+font-weight:bold;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+.login-form button:hover{
+transform:translateY(-2px);
+}
+
+.go,.MO,.AO,.HO{
+text-align:center;
+margin-top:10px;
+color:#8F2121;
+}
+
+/* PAGE RESPONSIVE */
+@media(max-width:900px){
+.container{
+grid-template-columns:1fr;
+}
+}
+
+/* ================= FOOTER ================= */
+
+.big-footer{
+background:linear-gradient(135deg,#0f172a,#1e293b);
+color:white;
+margin-top:60px;
+}
+
+.footer-container{
+max-width:1200px;
+margin:auto;
+display:flex;
+justify-content:space-between;
+gap:40px;
+padding:60px 20px;
+flex-wrap:wrap;
+}
+
+.footer-box{
+flex:1;
+min-width:250px;
+}
+
+.footer-box h3{
+margin-bottom:20px;
+color:#facc15;
+}
+
+.footer-box p{
+line-height:1.8;
+color:#e5e7eb;
+}
+
+/* LINKS */
+.footer-links a{
+display:block;
+color:#e5e7eb;
+margin-bottom:10px;
+text-decoration:none;
+transition:0.3s;
+}
+
+.footer-links a:hover{
+color:#facc15;
+transform:translateX(5px);
+}
+
+/* SOCIAL */
+.footer-social{
+margin-top:15px;
+}
+
+.footer-social a{
+display:inline-block;
+margin-right:12px;
+width:40px;
+height:40px;
+line-height:40px;
+text-align:center;
+background:rgba(255,255,255,0.1);
+border-radius:50%;
+color:white;
+transition:0.3s;
+}
+
+.footer-social a:hover{
+background:#facc15;
+color:black;
+}
+
+/* FOOTER BOTTOM */
+.footer-bottom{
+text-align:center;
+padding:18px;
+background:rgba(0,0,0,0.4);
+}
+
+@media(max-width:768px){
+.footer-container{
+flex-direction:column;
+text-align:center;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+<div class="nav-left">
+<img class="kll" src="Logo.jpeg">
+<div class="logo">Khalsa Mission Academy Sen. Sec. School</div>
+</div>
+
+<div class="nav-links" id="navLinks">
+<a href="#">Home</a>
+<a href="#">About</a>
+<a href="#">Gallery</a>
+<a href="#">Contact</a>
+</div>
+
+<!-- <div class="nav-right">
+<a href="#"><i class="fab fa-facebook-f"></i></a>
+<a href="#"><i class="fab fa-instagram"></i></a>
+<a href="#"><i class="fab fa-youtube"></i></a>
+</div> -->
+
+<div class="hamburger" onclick="toggleMenu()">
+<i class="fas fa-bars"></i>
+</div>
+
+</nav>
+
+<!-- PAGE -->
+<div class="page">
+
+<div class="container">
+
+<div class="item1">
+<img src="khalsa school.jpeg">
+</div>
+
+<div class="item2">
+
+<h3 class="rr">REVIEW US</h3>
+
+<form class="login-form" id="reviewForm">
+
+<label>Name</label>
+<input type="text" name="username" required>
+
+<label>Contact No.</label>
+<input type="tel" name="contact" required>
+
+<button type="submit">Submit</button>
+
+<h4 class="go">Kmkhalsamission@gmail.com</h4>
+<h5 class="MO">Guru Har Sahai (152022)</h5>
+<h5 class="AO">Guru Har Sahai</h5>
+<h5 class="HO">Guru Har Sahai</h5>
+
+</form>
+
+</div>
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer class="big-footer">
+
+<div class="footer-container">
+
+<div class="footer-box">
+<h3>Khalsa Mission Academy Sen. Sec. School</h3>
+<p>
+Khalsa Mission Academy Senior Secondary School is dedicated to providing quality education,
+strong moral values, and overall development of students.
+</p>
+</div>
+
+<div class="footer-box footer-links">
+<h3>Quick Links</h3>
+<a href="#">Home</a>
+<a href="#">About</a>
+<a href="#">Gallery</a>
+<a href="#">Contact</a>
+</div>
+
+<div class="footer-box">
+<h3>Contact Us</h3>
+<p><i class="fas fa-map-marker-alt"></i> Punjab, India</p>
+<p><i class="fas fa-phone"></i> +91 9814023600</p>
+<p><i class="fas fa-envelope"></i> khalsamissionacademy@gmail.com</p>
+
+<div class="footer-social">
+<a href="#"><i class="fab fa-facebook-f"></i></a>
+<a href="#"><i class="fab fa-instagram"></i></a>
+<a href="#"><i class="fab fa-youtube"></i></a>
+</div>
+
+</div>
+</div>
+
+<div class="footer-bottom">
+© 2026 Khalsa Mission Academy Senior Secondary School — All Rights Reserved
+</div>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+function toggleMenu(){
+document.getElementById("navLinks").classList.toggle("active");
+}
+
+document.getElementById("reviewForm").addEventListener("submit", function(e){
+e.preventDefault();
+this.reset();
+alert("Thank you! Your review is submitted.");
+});
+</script>
+
+</body>
+</html>
